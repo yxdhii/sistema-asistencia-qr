@@ -1,0 +1,635 @@
+
+/* =====================================================
+   DASHBOARD - PARROQUIA SAN JUAN BAUTISTA
+   Estilos independientes de index.css
+===================================================== */
+
+/* PALETA Y CONFIGURACIÓN LOCAL */
+
+.dashboard {
+  --db-blue: #0d2c68;
+  --db-blue-light: #173b7c;
+  --db-orange: #f47700;
+  --db-teal: #0097a7;
+  --db-white: #ffffff;
+
+  --db-bg: #f5f7fb;
+  --db-text: #26364b;
+  --db-muted: #718096;
+  --db-border: #e5eaf0;
+
+  --db-green: #15966b;
+  --db-red: #d94c54;
+  --db-yellow: #e6a400;
+
+  width: 100%;
+  min-width: 0;
+  color: var(--db-text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dashboard *,
+.dashboard *::before,
+.dashboard *::after {
+  box-sizing: border-box;
+}
+
+.dashboard h1,
+.dashboard h2,
+.dashboard h3,
+.dashboard p {
+  margin-top: 0;
+}
+
+.dashboard button,
+.dashboard input,
+.dashboard select {
+  font: inherit;
+}
+
+.dashboard button {
+  cursor: pointer;
+}
+
+.dashboard button:focus-visible,
+.dashboard input:focus-visible,
+.dashboard select:focus-visible {
+  outline: 3px solid rgba(0, 151, 167, .2);
+  outline-offset: 2px;
+}
+
+/* =====================================================
+   ENCABEZADO DE PÁGINA
+===================================================== */
+
+.dashboard .attendance-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.dashboard .dashboard-eyebrow {
+  display: block;
+  color: var(--db-teal);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 7px;
+}
+
+.dashboard .attendance-page-heading h1 {
+  color: var(--db-blue);
+  font-size: clamp(23px, 3vw, 29px);
+  font-weight: 800;
+  letter-spacing: -.8px;
+  margin-bottom: 5px;
+}
+
+.dashboard .attendance-page-heading p {
+  color: var(--db-muted);
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+/* =====================================================
+   BOTONES
+===================================================== */
+
+.dashboard .dashboard-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 41px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--db-blue);
+  color: var(--db-white);
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.dashboard .dashboard-button:hover {
+  background: var(--db-blue-light);
+}
+
+.dashboard .dashboard-button.orange {
+  background: var(--db-orange);
+}
+
+.dashboard .dashboard-button.orange:hover {
+  filter: brightness(.94);
+}
+
+.dashboard .dashboard-button.outline {
+  background: var(--db-white);
+  color: var(--db-blue);
+  border-color: var(--db-border);
+}
+
+/* =====================================================
+   SELECTOR DE EVENTO
+===================================================== */
+
+.dashboard .dashboard-event {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 19px;
+  background: var(--db-white);
+  border: 1px solid var(--db-border);
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.dashboard .dashboard-event-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #eaf1fc;
+  color: var(--db-blue);
+}
+
+.dashboard .dashboard-event-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard .dashboard-event-info label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--db-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dashboard .dashboard-event-select {
+  width: 100%;
+  max-width: 570px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--db-border);
+  border-radius: 8px;
+  background: var(--db-white);
+  color: var(--db-text);
+}
+
+/* =====================================================
+   TARJETAS DE ESTADÍSTICAS
+===================================================== */
+
+.dashboard .attendance-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.dashboard .attendance-stat {
+  position: relative;
+  min-width: 0;
+  padding: 19px;
+  overflow: hidden;
+  background: var(--db-white);
+  border: 1px solid var(--db-border);
+  border-radius: 15px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.dashboard .attendance-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px rgba(13, 44, 104, .07);
+}
+
+.dashboard .attendance-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.dashboard .attendance-stat-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+}
+
+.dashboard .attendance-stat-icon.blue {
+  background: #eaf0fb;
+  color: var(--db-blue);
+}
+
+.dashboard .attendance-stat-icon.teal {
+  background: #e5f6f7;
+  color: var(--db-teal);
+}
+
+.dashboard .attendance-stat-icon.orange {
+  background: #fff1e5;
+  color: var(--db-orange);
+}
+
+.dashboard .attendance-stat-icon.red {
+  background: #ffedef;
+  color: var(--db-red);
+}
+
+.dashboard .attendance-stat strong {
+  display: block;
+  color: var(--db-blue);
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.dashboard .attendance-stat span {
+  display: block;
+  margin-top: 5px;
+  color: var(--db-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =====================================================
+   CONTENIDO PRINCIPAL
+===================================================== */
+
+.dashboard .attendance-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.dashboard .dashboard-card {
+  min-width: 0;
+  padding: 21px;
+  background: var(--db-white);
+  border: 1px solid var(--db-border);
+  border-radius: 15px;
+}
+
+.dashboard .dashboard-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.dashboard .dashboard-card-heading h2,
+.dashboard .dashboard-card-heading h3 {
+  margin: 0;
+  color: var(--db-blue);
+  font-size: 16px;
+  font-weight: 750;
+}
+
+/* =====================================================
+   PROGRESO DE ASISTENCIA
+===================================================== */
+
+.dashboard .attendance-progress {
+  margin-top: 17px;
+}
+
+.dashboard .attendance-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: var(--db-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.dashboard .attendance-progress-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #edf0f4;
+}
+
+.dashboard .attendance-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--db-teal);
+  transition: width .3s ease;
+}
+
+/* =====================================================
+   SALONES
+===================================================== */
+
+.dashboard .salon-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.dashboard .salon-attendance-item {
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--db-border);
+}
+
+.dashboard .salon-attendance-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.dashboard .salon-attendance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.dashboard .salon-attendance-header strong {
+  color: var(--db-text);
+  font-size: 13px;
+}
+
+/* =====================================================
+   ESTADOS DE ASISTENCIA
+===================================================== */
+
+.dashboard .attendance-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.dashboard .attendance-status.good {
+  color: #087b57;
+  background: #e5f7ef;
+}
+
+.dashboard .attendance-status.warn {
+  color: #a85a00;
+  background: #fff3df;
+}
+
+.dashboard .attendance-status.bad {
+  color: #c33440;
+  background: #ffebed;
+}
+
+.dashboard .attendance-status.pending {
+  color: #526579;
+  background: #edf1f5;
+}
+
+/* =====================================================
+   TABLAS
+===================================================== */
+
+.dashboard .dashboard-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--db-border);
+  border-radius: 11px;
+}
+
+.dashboard .attendance-table {
+  width: 100%;
+  min-width: 570px;
+  border-collapse: collapse;
+  background: var(--db-white);
+}
+
+.dashboard .attendance-table th {
+  padding: 13px 14px;
+  background: #f5f7fb;
+  color: var(--db-muted);
+  text-align: left;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--db-border);
+}
+
+.dashboard .attendance-table td {
+  padding: 13px 14px;
+  color: var(--db-text);
+  font-size: 12px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.dashboard .attendance-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.dashboard .attendance-table tbody tr:hover td {
+  background: #f8fafd;
+}
+
+.dashboard .attendance-person {
+  font-weight: 700;
+}
+
+.dashboard .attendance-time {
+  color: var(--db-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard .attendance-action-select {
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid var(--db-border);
+  border-radius: 7px;
+  background: var(--db-white);
+  color: var(--db-text);
+  font-size: 11px;
+}
+
+/* =====================================================
+   FILTROS
+===================================================== */
+
+.dashboard .attendance-filters {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 13px;
+  margin-bottom: 19px;
+}
+
+.dashboard .attendance-filters label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--db-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dashboard .attendance-filters input,
+.dashboard .attendance-filters select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--db-border);
+  border-radius: 9px;
+  background: var(--db-white);
+  color: var(--db-text);
+  font-size: 13px;
+}
+
+.dashboard .attendance-filters input:focus,
+.dashboard .attendance-filters select:focus {
+  border-color: var(--db-teal);
+  outline: 3px solid rgba(0, 151, 167, .1);
+}
+
+/* =====================================================
+   MENSAJES
+===================================================== */
+
+.dashboard .dashboard-empty,
+.dashboard .attendance-no-results {
+  padding: 30px 18px;
+  text-align: center;
+  color: var(--db-muted);
+  font-size: 13px;
+}
+
+.dashboard .dashboard-error {
+  padding: 12px 15px;
+  margin-bottom: 17px;
+  border: 1px solid #f5c9ce;
+  border-radius: 9px;
+  background: #fff1f2;
+  color: var(--db-red);
+  font-size: 13px;
+}
+
+
+/* Información complementaria del dashboard */
+
+.dashboard .dashboard-overview {
+  margin-bottom: 20px;
+}
+
+.dashboard .dashboard-percentage {
+  color: var(--db-teal);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.dashboard .dashboard-table-description {
+  display: block;
+  margin-top: 5px;
+  color: var(--db-muted);
+  font-size: 12px;
+}
+
+.dashboard .dashboard-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+@media (max-width: 700px) {
+  .dashboard .dashboard-export-actions {
+    width: 100%;
+  }
+
+  .dashboard .dashboard-export-actions button {
+    flex: 1;
+  }
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1050px) {
+  .dashboard .attendance-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard .attendance-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard .attendance-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard .attendance-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard .dashboard-event {
+    align-items: flex-start;
+  }
+
+  .dashboard .attendance-stat {
+    padding: 14px;
+  }
+
+  .dashboard .dashboard-card {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard .attendance-stats {
+    gap: 9px;
+  }
+
+  .dashboard .attendance-stat strong {
+    font-size: 24px;
+  }
+
+  .dashboard .attendance-stat span {
+    font-size: 11px;
+  }
+}
+
+/* =====================================================
+   IMPRESIÓN
+===================================================== */
+
+@media print {
+  .dashboard .dashboard-button,
+  .dashboard .attendance-filters {
+    display: none !important;
+  }
+
+  .dashboard .dashboard-card,
+  .dashboard .attendance-stat {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .dashboard .dashboard-table-wrap {
+    overflow: visible;
+  }
+
+  .dashboard .attendance-table {
+    min-width: 0;
+  }
+}
