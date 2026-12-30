@@ -1,0 +1,6 @@
+DB_URL=jdbc:postgresql://localhost:5432/asistencia
+DB_USER=postgres
+DB_PASSWORD=tu_clave_de_postgres
+JWT_SECRET=escribe-aqui-una-frase-larga-al-azar-de-32-o-mas-caracteres
+ADMIN_DNI=00000001
+ADMIN_PASSWORD=CambiaEstaClave2027
