@@ -15,7 +15,9 @@ import { Clave, Escanear, Login } from "./pages/Cuenta";
 import { Asistencias, Panel } from "./pages/Panel";
 import { Personas, Salones } from "./pages/Personas";
 import Eventos from "./pages/Eventos";
+import Catequistas from './pages/Catequistas'
 import "./styles/layout.css";
+
 
 const menu: { id: string; texto: string; icono: typeof Users; roles: Rol[] }[] =
   [
@@ -114,7 +116,7 @@ export default function App() {
         {actual === "panel" && <Panel rol={s.rol} />}
         {actual === "asistencias" && <Asistencias />}
         {actual === "eventos" && <Eventos admin={s.rol === "ADMIN"} />}
-        {actual === "catequistas" && <Personas key="p" catecumenos={false} />}
+        {actual === 'catequistas' && <Catequistas />}
         {actual === "catecumenos" && (
           <Personas
             key={"c" + salon}
