@@ -1,0 +1,291 @@
+
+.clave-page {
+  width: 100%;
+  min-height: calc(100vh - 140px);
+  color: var(--text, #172638);
+}
+
+.clave-container {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.clave-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.clave-heading-icon {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: #0d2c68;
+  background: #eaf0fa;
+  border-radius: 15px;
+}
+
+.clave-overline {
+  display: block;
+  margin-bottom: 4px;
+  color: #0097a7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.clave-heading h1 {
+  margin: 0;
+  color: #172638;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.clave-heading p {
+  margin: 4px 0 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+.clave-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 15px 17px;
+  color: #805000;
+  background: #fff8e8;
+  border: 1px solid #f4dfad;
+  border-radius: 13px;
+}
+
+.clave-warning > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.clave-warning strong {
+  display: block;
+  font-size: 13px;
+}
+
+.clave-warning p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.clave-card {
+  width: 100%;
+  margin: 0;
+  padding: 27px;
+  background: #fff;
+  border: 1px solid #e3e8ed;
+  border-radius: 17px;
+  box-shadow: 0 5px 22px rgba(23, 38, 56, 0.045);
+}
+
+.clave-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.clave-card-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #0097a7;
+  background: #eaf7f7;
+  border-radius: 12px;
+}
+
+.clave-card-heading h2 {
+  margin: 0;
+  color: #172638;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.clave-card-heading p {
+  margin: 3px 0 0;
+  color: #718096;
+  font-size: 13px;
+}
+
+.clave-fields {
+  display: grid;
+  gap: 19px;
+  padding: 23px 0;
+}
+
+.clave-field {
+  min-width: 0;
+}
+
+.clave-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #344454;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.clave-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 13px;
+  background: #fff;
+  border: 1px solid #dce3e9;
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.clave-input-wrap:focus-within {
+  border-color: #0097a7;
+  box-shadow: 0 0 0 3px rgba(0, 151, 167, 0.11);
+}
+
+.clave-input-wrap > svg {
+  flex-shrink: 0;
+  color: #81909e;
+}
+
+.clave-input-wrap input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 0;
+  color: #172638;
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  font: inherit;
+  font-size: 13px;
+}
+
+.clave-input-wrap input:focus {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+
+.clave-input-wrap input::placeholder {
+  color: #a0aab4;
+}
+
+.clave-toggle {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 5px 3px;
+  color: #0097a7;
+  background: transparent;
+  border: 0;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.clave-toggle:hover {
+  color: #006d78;
+  background: transparent;
+  transform: none;
+}
+
+.clave-hint {
+  display: block;
+  margin-top: 6px;
+  color: #8995a1;
+  font-size: 11px;
+}
+
+.clave-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 19px;
+  border-top: 1px solid #edf0f3;
+}
+
+.clave-security-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #718096;
+  font-size: 12px;
+}
+
+.clave-security-note svg {
+  flex-shrink: 0;
+  color: #0097a7;
+}
+
+.clave-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 19px;
+  color: #fff;
+  background: #f47700;
+  border: 0;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 750;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.clave-save:hover {
+  background: #df6c00;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .clave-page {
+    min-height: auto;
+  }
+
+  .clave-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .clave-heading-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .clave-heading h1 {
+    font-size: 23px;
+  }
+
+  .clave-card {
+    padding: 19px;
+  }
+
+  .clave-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .clave-save {
+    width: 100%;
+  }
+}
