@@ -18,7 +18,15 @@
   font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
 }
 
-/* ENCABEZADO */
+.events-page *,
+.events-page *::before,
+.events-page *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
 
 .events-page .events-heading {
   display: flex;
@@ -54,7 +62,15 @@
   font-size: 13px;
 }
 
-/* BOTONES */
+/* =========================================
+   BOTONES PRINCIPALES
+========================================= */
+
+.events-page button {
+  font-family: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
 
 .events-page .events-primary-button {
   display: inline-flex;
@@ -91,9 +107,17 @@
   font-size: 13px;
   font-weight: 650;
   cursor: pointer;
+  transition: background .2s, transform .2s;
 }
 
-/* INDICADORES */
+.events-page .events-secondary-button:hover {
+  background: #f5f7fa;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   INDICADORES
+========================================= */
 
 .events-page .events-stats {
   display: grid;
@@ -148,16 +172,48 @@
   font-weight: 800;
 }
 
-/* FORMULARIO */
+/* =========================================
+   MODAL DE REGISTRO Y EDICIÓN
+========================================= */
 
-.events-page .events-form {
-  margin-bottom: 30px;
-  padding: 24px;
-  background: white;
-  border: 1px solid var(--ev-border);
-  border-radius: 17px;
-  box-shadow: 0 5px 20px rgba(13,44,104,.045);
+.events-page .events-form-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  background: rgba(10, 24, 48, .62);
+  backdrop-filter: blur(5px);
+  overflow-y: auto;
 }
+
+.events-page .events-form-modal {
+  position: relative;
+  width: min(100%, 810px);
+  max-height: calc(100vh - 50px);
+  overflow-y: auto;
+  margin: auto;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid var(--ev-border);
+  border-radius: 20px;
+  box-shadow: 0 20px 65px rgba(0, 0, 0, .20);
+  animation: events-modal-appear .2s ease-out;
+}
+
+@keyframes events-modal-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* CABECERA DEL FORMULARIO */
 
 .events-page .events-form-heading,
 .events-page .events-form-title {
@@ -168,11 +224,14 @@
 .events-page .events-form-heading {
   justify-content: space-between;
   gap: 12px;
+  padding-bottom: 20px;
   margin-bottom: 23px;
+  border-bottom: 1px solid #edf0f4;
 }
 
 .events-page .events-form-title {
   gap: 12px;
+  min-width: 0;
 }
 
 .events-page .events-form-icon {
@@ -189,12 +248,12 @@
 .events-page .events-form-heading h2 {
   margin: 0;
   color: var(--ev-navy);
-  font-size: 17px;
-  font-weight: 750;
+  font-size: 19px;
+  font-weight: 800;
 }
 
 .events-page .events-form-heading p {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
   color: var(--ev-muted);
   font-size: 12px;
 }
@@ -202,26 +261,35 @@
 .events-page .events-close-button {
   display: grid;
   place-items: center;
-  width: 37px;
-  height: 37px;
+  width: 38px;
+  height: 38px;
   padding: 0;
+  flex-shrink: 0;
   background: #f3f5f8;
   color: var(--ev-muted);
   border: 0;
   border-radius: 10px;
   cursor: pointer;
+  transition: background .2s;
 }
+
+.events-page .events-close-button:hover {
+  background: #e9edf3;
+  transform: none;
+}
+
+/* CAMPOS DEL FORMULARIO */
 
 .events-page .events-form-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 17px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .events-page .events-field {
   display: block;
   color: var(--ev-text);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -232,16 +300,22 @@
 .events-page .events-field input {
   display: block;
   width: 100%;
-  min-height: 44px;
-  margin-top: 7px;
-  padding: 10px 12px;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 11px 13px;
   color: var(--ev-text);
   background: #fff;
   border: 1px solid #dfe5ed;
-  border-radius: 9px;
-  font: inherit;
+  border-radius: 10px;
+  font-family: inherit;
   font-size: 13px;
+  font-weight: 500;
   outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.events-page .events-field input::placeholder {
+  color: #9aa5b3;
 }
 
 .events-page .events-field input:focus {
@@ -249,14 +323,20 @@
   box-shadow: 0 0 0 3px rgba(0,151,167,.1);
 }
 
+/* ACCIONES DEL FORMULARIO */
+
 .events-page .events-form-actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 22px;
+  padding-top: 20px;
+  margin-top: 25px;
+  border-top: 1px solid #edf0f4;
 }
 
-/* LISTADO */
+/* =========================================
+   LISTADO DE EVENTOS
+========================================= */
 
 .events-page .events-list-heading {
   display: flex;
@@ -283,7 +363,9 @@
   white-space: nowrap;
 }
 
-/* TARJETAS */
+/* =========================================
+   TARJETAS DE EVENTOS
+========================================= */
 
 .events-page .events-grid {
   display: grid;
@@ -363,11 +445,16 @@
   flex-shrink: 0;
 }
 
+/* =========================================
+   ACCIONES DE TARJETAS
+========================================= */
+
 .events-page .events-card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  flex-wrap: wrap;
   padding-top: 17px;
   margin-top: 19px;
   border-top: 1px solid #edf0f4;
@@ -378,6 +465,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 37px;
   padding: 9px 13px;
   background: #edf7f8;
   color: #007e8b;
@@ -386,30 +474,64 @@
   font-size: 12px;
   font-weight: 750;
   cursor: pointer;
+  transition: background .2s, transform .2s;
 }
 
 .events-page .events-qr-button:hover {
   background: #dff1f2;
+  transform: translateY(-1px);
 }
 
+.events-page .events-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.events-page .events-edit-button,
 .events-page .events-delete-button {
   display: grid;
   place-items: center;
   width: 37px;
   height: 37px;
   padding: 0;
-  background: #fff1f1;
-  color: #d94c54;
-  border: 1px solid #f7dede;
   border-radius: 9px;
   cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+
+/* EDITAR */
+
+.events-page .events-edit-button {
+  color: #2455a4;
+  background: #edf3ff;
+  border: 1px solid #dce7fb;
+}
+
+.events-page .events-edit-button:hover {
+  color: #173b7c;
+  background: #dce8ff;
+  transform: translateY(-1px);
+}
+
+/* ELIMINAR */
+
+.events-page .events-delete-button {
+  color: #d94c54;
+  background: #fff1f1;
+  border: 1px solid #f7dede;
 }
 
 .events-page .events-delete-button:hover {
+  color: #bd2934;
   background: #ffe3e3;
+  transform: translateY(-1px);
 }
 
-/* ESTADO VACÍO */
+/* =========================================
+   ESTADO VACÍO
+========================================= */
 
 .events-page .events-empty {
   display: grid;
@@ -445,7 +567,9 @@
   font-size: 12px;
 }
 
-/* ERROR */
+/* =========================================
+   MENSAJE DE ERROR
+========================================= */
 
 .events-page .events-error {
   padding: 12px 15px;
@@ -457,11 +581,13 @@
   font-size: 13px;
 }
 
-/* MODAL QR */
+/* =========================================
+   MODAL DEL CÓDIGO QR
+========================================= */
 
 .events-page .events-modal-overlay {
   position: fixed;
-  z-index: 100;
+  z-index: 130;
   inset: 0;
   display: grid;
   place-items: center;
@@ -496,6 +622,12 @@
   border: 0;
   border-radius: 10px;
   cursor: pointer;
+  transition: background .2s;
+}
+
+.events-page .events-modal-close:hover {
+  background: #e9edf3;
+  transform: none;
 }
 
 .events-page .events-modal-icon {
@@ -571,15 +703,30 @@
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  transition: background .2s;
 }
 
-/* RESPONSIVE */
+.events-page .events-modal-button:hover {
+  background: var(--ev-blue);
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
 
 @media (max-width: 900px) {
   .events-page .events-grid {
     grid-template-columns: 1fr;
   }
+
+  .events-page .events-form-modal {
+    width: min(100%, 700px);
+  }
 }
+
+/* =========================================
+   RESPONSIVE - MÓVIL
+========================================= */
 
 @media (max-width: 650px) {
   .events-page .events-heading {
@@ -587,7 +734,7 @@
     flex-direction: column;
   }
 
-  .events-page .events-primary-button {
+  .events-page .events-heading > .events-primary-button {
     width: 100%;
   }
 
@@ -614,18 +761,6 @@
     font-size: 23px;
   }
 
-  .events-page .events-form {
-    padding: 17px;
-  }
-
-  .events-page .events-form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .events-page .events-field-full {
-    grid-column: auto;
-  }
-
   .events-page .events-list-heading {
     align-items: flex-start;
   }
@@ -634,11 +769,85 @@
     padding: 15px;
   }
 
-  .events-page .events-form-actions {
-    flex-direction: column-reverse;
+  .events-page .events-card-footer {
+    align-items: center;
+    justify-content: space-between;
   }
 
-  .events-page .events-form-actions button {
+  .events-page .events-card-actions {
+    gap: 7px;
+  }
+
+  .events-page .events-qr-button {
+    flex: 1;
+  }
+
+  /* MODAL FORMULARIO */
+
+  .events-page .events-form-overlay {
+    padding: 12px;
+  }
+
+  .events-page .events-form-modal {
     width: 100%;
+    max-height: calc(100vh - 24px);
+    padding: 20px 17px;
+    border-radius: 16px;
+  }
+
+  .events-page .events-form-modal .events-form-heading {
+    margin-bottom: 19px;
+    padding-bottom: 16px;
+  }
+
+  .events-page .events-form-modal .events-form-heading h2 {
+    font-size: 16px;
+  }
+
+  .events-page .events-form-modal .events-form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .events-page .events-form-modal .events-field-full {
+    grid-column: auto;
+  }
+
+  .events-page .events-form-modal .events-form-actions {
+    flex-direction: column-reverse;
+    margin-top: 20px;
+    padding-top: 17px;
+  }
+
+  .events-page .events-form-modal .events-form-actions button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MÓVILES PEQUEÑOS
+========================================= */
+
+@media (max-width: 380px) {
+  .events-page .events-stat-card {
+    padding: 10px;
+  }
+
+  .events-page .events-stat-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .events-page .events-card-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .events-page .events-card-actions {
+    justify-content: flex-end;
+  }
+
+  .events-page .events-form-modal {
+    padding: 17px 14px;
   }
 }

@@ -10,25 +10,50 @@ import {
   X,
   CalendarCheck,
   Sparkles,
-  ScanLine
+  ScanLine,
+  Pencil,
+  Save
 } from 'lucide-react'
 import { api, intentar, useDatos, type Evento } from '../api'
 import '../styles/events.css'
 
 export default function Eventos({ admin }: { admin: boolean }) {
   const { datos, error, recargar } = useDatos<Evento[]>('/eventos', [])
+
   const [ver, setVer] = useState<Evento>()
   const [mostrarFormulario, setMostrarFormulario] = useState(false)
+  const [editando, setEditando] = useState<Evento>()
 
-  const crear = (e: FormEvent<HTMLFormElement>) => {
+  const abrirNuevo = () => {
+    setEditando(undefined)
+    setMostrarFormulario(true)
+  }
+
+  const abrirEdicion = (ev: Evento) => {
+    setEditando(ev)
+    setMostrarFormulario(true)
+  }
+
+  const cerrarFormulario = () => {
+    setMostrarFormulario(false)
+    setEditando(undefined)
+  }
+
+  const guardar = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+
     const f = e.currentTarget
     const d = Object.fromEntries(new FormData(f))
 
     intentar(async () => {
-      await api('/eventos', 'POST', d)
+      if (editando) {
+        await api(`/eventos/${editando.id}`, 'PUT', d)
+      } else {
+        await api('/eventos', 'POST', d)
+      }
+
       f.reset()
-      setMostrarFormulario(false)
+      cerrarFormulario()
       recargar()
     })
   }
@@ -37,17 +62,34 @@ export default function Eventos({ admin }: { admin: boolean }) {
     confirm(`¿Eliminar ${ev.nombre}? Se borrarán sus asistencias.`) &&
     intentar(async () => {
       await api(`/eventos/${ev.id}`, 'DELETE')
+
       if (ver?.id === ev.id) setVer(undefined)
+      if (editando?.id === ev.id) cerrarFormulario()
+
       recargar()
     })
 
   const fecha = (valor: string) => {
     if (!valor) return 'Fecha no disponible'
-    return new Date(`${valor}T12:00:00`).toLocaleDateString('es-PE', {
-      day: '2-digit',
-      month: 'long',
-      year: 'numeric'
-    })
+
+    return new Date(`${valor.slice(0, 10)}T12:00:00`).toLocaleDateString(
+      'es-PE',
+      {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      }
+    )
+  }
+
+  const fechaInput = (valor: string) => {
+    if (!valor) return ''
+    return valor.slice(0, 10)
+  }
+
+  const horaInput = (valor: string) => {
+    if (!valor) return ''
+    return valor.slice(0, 5)
   }
 
   return (
@@ -60,13 +102,16 @@ export default function Eventos({ admin }: { admin: boolean }) {
             <Sparkles size={14} /> GESTIÓN PARROQUIAL
           </span>
           <h1>Eventos</h1>
-          <p>Organiza las actividades y controla la asistencia mediante códigos QR.</p>
+          <p>
+            Organiza las actividades y controla la asistencia mediante códigos QR.
+          </p>
         </div>
 
         {admin && (
           <button
+            type="button"
             className="events-primary-button"
-            onClick={() => setMostrarFormulario(!mostrarFormulario)}
+            onClick={mostrarFormulario ? cerrarFormulario : abrirNuevo}
           >
             <Plus size={18} />
             Nuevo evento
@@ -97,71 +142,106 @@ export default function Eventos({ admin }: { admin: boolean }) {
         </div>
       </div>
 
-      {/* FORMULARIO */}
-      {mostrarFormulario && admin && (
-        <form onSubmit={crear} className="events-form">
-          <div className="events-form-heading">
-            <div className="events-form-title">
-              <div className="events-form-icon">
-                <CalendarCheck size={20} />
-              </div>
-              <div>
-                <h2>Registrar nuevo evento</h2>
-                <p>Completa los datos de la actividad parroquial.</p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              className="events-close-button"
-              onClick={() => setMostrarFormulario(false)}
-              aria-label="Cerrar formulario"
-            >
-              <X size={19} />
-            </button>
+      
+{/* MODAL CREAR / EDITAR EVENTO */}
+{mostrarFormulario && admin && (
+  <div
+    className="events-form-overlay"
+    onClick={cerrarFormulario}
+  >
+    <form
+      key={editando?.id ?? 'nuevo'}
+      onSubmit={guardar}
+      className="events-form events-form-modal"
+      onClick={e => e.stopPropagation()}
+    >
+      <div className="events-form-heading">
+        <div className="events-form-title">
+          <div className="events-form-icon">
+            {editando ? <Pencil size={20} /> : <CalendarCheck size={20} />}
           </div>
 
-          <div className="events-form-grid">
-            <label className="events-field events-field-full">
-              Nombre del evento
-              <input
-                name="nombre"
-                placeholder="Ej. Catequesis dominical"
-                required
-              />
-            </label>
-
-            <label className="events-field">
-              Fecha
-              <input name="fecha" type="date" required />
-            </label>
-
-            <label className="events-field">
-              Hora de inicio
-              <input name="horaInicio" type="time" required />
-            </label>
-
-            <label className="events-field">
-              Hora de finalización
-              <input name="horaFin" type="time" required />
-            </label>
+          <div>
+            <h2>
+              {editando ? 'Editar evento' : 'Registrar nuevo evento'}
+            </h2>
+            <p>
+              {editando
+                ? 'Modifica los datos de la actividad parroquial.'
+                : 'Completa los datos de la actividad parroquial.'}
+            </p>
           </div>
+        </div>
 
-          <div className="events-form-actions">
-            <button
-              type="button"
-              className="events-secondary-button"
-              onClick={() => setMostrarFormulario(false)}
-            >
-              Cancelar
-            </button>
-            <button type="submit" className="events-primary-button">
-              <Plus size={17} />
-              Crear evento
-            </button>
-          </div>
-        </form>
-      )}
+        <button
+          type="button"
+          className="events-close-button"
+          onClick={cerrarFormulario}
+          aria-label="Cerrar formulario"
+        >
+          <X size={19} />
+        </button>
+      </div>
+
+      <div className="events-form-grid">
+        <label className="events-field events-field-full">
+          Nombre del evento
+          <input
+            name="nombre"
+            defaultValue={editando?.nombre ?? ''}
+            placeholder="Ej. Catequesis dominical"
+            required
+          />
+        </label>
+
+        <label className="events-field">
+          Fecha
+          <input
+            name="fecha"
+            type="date"
+            defaultValue={fechaInput(editando?.fecha ?? '')}
+            required
+          />
+        </label>
+
+        <label className="events-field">
+          Hora de inicio
+          <input
+            name="horaInicio"
+            type="time"
+            defaultValue={horaInput(editando?.horaInicio ?? '')}
+            required
+          />
+        </label>
+
+        <label className="events-field">
+          Hora de finalización
+          <input
+            name="horaFin"
+            type="time"
+            defaultValue={horaInput(editando?.horaFin ?? '')}
+            required
+          />
+        </label>
+      </div>
+
+      <div className="events-form-actions">
+        <button
+          type="button"
+          className="events-secondary-button"
+          onClick={cerrarFormulario}
+        >
+          Cancelar
+        </button>
+
+        <button type="submit" className="events-primary-button">
+          {editando ? <Save size={17} /> : <Plus size={17} />}
+          {editando ? 'Guardar cambios' : 'Crear evento'}
+        </button>
+      </div>
+    </form>
+  </div>
+)}
 
       {/* ERROR */}
       {error && <div className="events-error">{error}</div>}
@@ -172,6 +252,7 @@ export default function Eventos({ admin }: { admin: boolean }) {
           <h2>Eventos registrados</h2>
           <p>Consulta y administra las actividades programadas.</p>
         </div>
+
         <span className="events-count">{datos.length} eventos</span>
       </div>
 
@@ -181,7 +262,9 @@ export default function Eventos({ admin }: { admin: boolean }) {
             <CalendarDays size={30} />
           </div>
           <h3>Aún no hay eventos registrados</h3>
-          <p>Cuando registres una actividad, aparecerá en esta sección.</p>
+          <p>
+            Cuando registres una actividad, aparecerá en esta sección.
+          </p>
         </div>
       ) : (
         <div className="events-grid">
@@ -191,6 +274,7 @@ export default function Eventos({ admin }: { admin: boolean }) {
                 <div className="events-card-icon">
                   <CalendarDays size={22} />
                 </div>
+
                 <span className="events-card-label">
                   <span />
                   Evento registrado
@@ -213,6 +297,7 @@ export default function Eventos({ admin }: { admin: boolean }) {
 
               <div className="events-card-footer">
                 <button
+                  type="button"
                   className="events-qr-button"
                   onClick={() => setVer(ev)}
                 >
@@ -221,14 +306,27 @@ export default function Eventos({ admin }: { admin: boolean }) {
                 </button>
 
                 {admin && (
-                  <button
-                    className="events-delete-button"
-                    onClick={() => borrar(ev)}
-                    title="Eliminar evento"
-                    aria-label={`Eliminar ${ev.nombre}`}
-                  >
-                    <Trash2 size={18} />
-                  </button>
+                  <div className="events-card-actions">
+                    <button
+                      type="button"
+                      className="events-edit-button"
+                      onClick={() => abrirEdicion(ev)}
+                      title="Editar evento"
+                      aria-label={`Editar ${ev.nombre}`}
+                    >
+                      <Pencil size={17} />
+                    </button>
+
+                    <button
+                      type="button"
+                      className="events-delete-button"
+                      onClick={() => borrar(ev)}
+                      title="Eliminar evento"
+                      aria-label={`Eliminar ${ev.nombre}`}
+                    >
+                      <Trash2 size={18} />
+                    </button>
+                  </div>
                 )}
               </div>
             </article>
@@ -238,12 +336,16 @@ export default function Eventos({ admin }: { admin: boolean }) {
 
       {/* MODAL QR */}
       {ver && (
-        <div className="events-modal-overlay" onClick={() => setVer(undefined)}>
+        <div
+          className="events-modal-overlay"
+          onClick={() => setVer(undefined)}
+        >
           <div
             className="events-qr-modal"
             onClick={e => e.stopPropagation()}
           >
             <button
+              type="button"
               className="events-modal-close"
               onClick={() => setVer(undefined)}
               aria-label="Cerrar"
@@ -255,7 +357,10 @@ export default function Eventos({ admin }: { admin: boolean }) {
               <ScanLine size={25} />
             </div>
 
-            <span className="events-modal-eyebrow">CONTROL DE ASISTENCIA</span>
+            <span className="events-modal-eyebrow">
+              CONTROL DE ASISTENCIA
+            </span>
+
             <h2>{ver.nombre}</h2>
             <p>Escanea este código QR para registrar la asistencia.</p>
 
@@ -280,6 +385,7 @@ export default function Eventos({ admin }: { admin: boolean }) {
             </div>
 
             <button
+              type="button"
               className="events-modal-button"
               onClick={() => setVer(undefined)}
             >
