@@ -11,7 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import { sesion, type Rol } from "./api";
-import { Clave, Escanear, Login } from "./pages/Cuenta";
+import { Escanear, Login } from "./pages/Cuenta";
 import { Personas } from "./pages/Personas";
 import Eventos from "./pages/Eventos";
 import Catequistas from "./pages/Catequistas";
@@ -20,6 +20,7 @@ import Salones from "./pages/Salones";
 import DetalleSalon from "./pages/DetalleSalon";
 import { Panel } from "./pages/Panel";
 import Asistencias from "./pages/Asistencias";
+import Clave from "./pages/Clave";
 import "./styles/layout.css";
 
 const menu: { id: string; texto: string; icono: typeof Users; roles: Rol[] }[] =

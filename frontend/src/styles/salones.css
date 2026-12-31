@@ -37,7 +37,20 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  padding: 11px 18px;
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
   white-space: nowrap;
+  transition: background .2s, transform .2s;
+}
+
+.salones-add-btn:hover {
+  background: #df6c00;
+  transform: translateY(-1px);
 }
 
 .salones-stats {
@@ -281,11 +294,25 @@
 }
 
 .salones-enter-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   width: 100%;
+  padding: 11px 16px;
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.salones-enter-btn:hover {
+  background: var(--navy-2);
+  transform: translateY(-1px);
 }
 
 .salones-card-actions {
