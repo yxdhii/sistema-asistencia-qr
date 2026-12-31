@@ -1,0 +1,668 @@
+
+.catecumenos-page {
+  width: 100%;
+  color: #172638;
+}
+
+/* ENCABEZADO */
+
+.cem-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 27px;
+}
+
+.cem-eyebrow {
+  color: #f47700;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.cem-header h1 {
+  font-size: 29px;
+  font-weight: 800;
+  color: #0d2c68;
+  margin: 5px 0;
+  letter-spacing: -.8px;
+}
+
+.cem-header p,
+.cem-list-heading p {
+  color: #758294;
+  font-size: 13px;
+  margin: 0;
+}
+
+.cem-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #f47700;
+  color: white;
+  border: none;
+  border-radius: 11px;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.cem-primary-btn:hover {
+  background: #df6900;
+  transform: translateY(-2px);
+}
+
+.cem-primary-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ESTADÍSTICAS */
+
+.cem-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.cem-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: white;
+  border: 1px solid #e8edf3;
+  border-radius: 15px;
+  padding: 19px;
+  min-height: 105px;
+  box-shadow: 0 4px 15px rgba(23, 38, 56, .035);
+}
+
+.cem-stat-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+}
+
+.cem-stat-icon.blue {
+  background: #eaf0ff;
+  color: #2454a6;
+}
+
+.cem-stat-icon.orange {
+  background: #fff1e4;
+  color: #e87512;
+}
+
+.cem-stat-icon.teal {
+  background: #e5f7f6;
+  color: #008b91;
+}
+
+.cem-stat-icon.purple {
+  background: #f0ebff;
+  color: #7651b8;
+}
+
+.cem-stat-card span {
+  display: block;
+  font-size: 12px;
+  color: #758294;
+  font-weight: 600;
+}
+
+.cem-stat-card strong {
+  display: block;
+  color: #0d2c68;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* LISTADO */
+
+.cem-list-section {
+  background: white;
+  border: 1px solid #e8edf3;
+  border-radius: 17px;
+  padding: 23px;
+  box-shadow: 0 4px 15px rgba(23, 38, 56, .035);
+}
+
+.cem-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 21px;
+}
+
+.cem-list-heading h2 {
+  font-size: 18px;
+  color: #0d2c68;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.cem-total-badge {
+  background: #edf3ff;
+  color: #214a8c;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* FILTROS */
+
+.cem-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.cem-search,
+.cem-filter-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  border: 1px solid #e8edf3;
+  border-radius: 10px;
+  padding: 0 13px;
+  color: #8a96a5;
+  background: #fff;
+}
+
+.cem-search {
+  flex: 1;
+}
+
+.cem-search input {
+  border: none;
+  outline: none;
+  box-shadow: none;
+  min-height: auto;
+  padding: 0;
+  background: transparent;
+  font-size: 13px;
+}
+
+.cem-search input:focus {
+  border: none;
+  box-shadow: none;
+}
+
+.cem-filter-select select {
+  border: none;
+  outline: none;
+  box-shadow: none;
+  min-height: auto;
+  padding: 0;
+  font-size: 13px;
+  color: #34465c;
+  background: transparent;
+  width: auto;
+}
+
+.cem-filter-select select:focus {
+  box-shadow: none;
+}
+
+.cem-back-btn {
+  background: #fff;
+  color: #173b7c;
+  border: 1px solid #dfe7f1;
+  padding: 8px 13px;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.cem-error {
+  color: #d94c54;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+/* TABLA */
+
+.cem-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cem-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+}
+
+.cem-table thead th {
+  background: #f7f9fc;
+  color: #738198;
+  font-size: 10px;
+  letter-spacing: .7px;
+  font-weight: 800;
+  padding: 14px 12px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #e8edf3;
+}
+
+.cem-table tbody td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 12px;
+  color: #45556b;
+  vertical-align: middle;
+}
+
+.cem-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cem-table tbody tr:hover td {
+  background: #fbfcff;
+}
+
+/* PERSONA */
+
+.cem-person-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 190px;
+}
+
+.cem-avatar {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #eaf0ff;
+  color: #173b7c;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.cem-person-cell strong {
+  display: block;
+  color: #1c304b;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.cem-person-cell small {
+  display: block;
+  margin-top: 3px;
+  color: #98a2af;
+  font-size: 10px;
+}
+
+/* SALONES */
+
+.cem-salons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 160px;
+}
+
+.cem-salons span {
+  background: #edf3ff;
+  color: #28518f;
+  padding: 4px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.cem-salons small {
+  color: #9aa4b0;
+}
+
+/* ACCIONES */
+
+.cem-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cem-actions button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid #e8edf3;
+  background: white;
+  color: #53657d;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.cem-actions button:hover {
+  background: #edf3ff;
+  color: #17458a;
+  transform: translateY(-1px);
+}
+
+.cem-actions button.danger:hover {
+  background: #fff0f0;
+  color: #d94c54;
+  border-color: #ffd6d6;
+}
+
+/* ESTADO VACÍO */
+
+.cem-empty {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #9ba8b7;
+}
+
+.cem-empty strong {
+  color: #40536b;
+  font-size: 14px;
+}
+
+.cem-empty span {
+  font-size: 12px;
+}
+
+/* MODAL */
+
+.cem-modal-overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background: rgba(12, 28, 51, .58);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cem-modal {
+  background: white;
+  width: min(100%, 680px);
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 19px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .2);
+  padding: 25px;
+}
+
+.cem-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid #e8edf3;
+  margin-bottom: 20px;
+}
+
+.cem-modal-header h2 {
+  font-size: 21px;
+  color: #0d2c68;
+  font-weight: 800;
+  margin: 5px 0;
+}
+
+.cem-modal-header p {
+  font-size: 12px;
+  color: #758294;
+  margin: 0;
+}
+
+.cem-close-btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #f3f5f8;
+  color: #617086;
+  border-radius: 9px;
+}
+
+.cem-close-btn:hover {
+  background: #e9edf3;
+}
+
+/* FORMULARIO */
+
+.cem-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.cem-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #4e6077;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.cem-form-grid input,
+.cem-form-grid select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #dfe5ec;
+  border-radius: 9px;
+  background: white;
+  color: #24364d;
+  font-size: 12px;
+}
+
+.cem-form-grid input:focus,
+.cem-form-grid select:focus {
+  outline: none;
+  border-color: #0097a7;
+  box-shadow: 0 0 0 3px rgba(0, 151, 167, .1);
+}
+
+/* ASIGNACIÓN DE SALÓN */
+
+.cem-salon-section {
+  background: #f8fafc;
+  border: 1px solid #e8edf3;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 20px;
+}
+
+.cem-salon-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #173b7c;
+  margin-bottom: 14px;
+}
+
+.cem-salon-heading strong {
+  display: block;
+  font-size: 12px;
+}
+
+.cem-salon-heading small {
+  display: block;
+  color: #8a96a5;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.cem-salon-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.cem-salon-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #e7ecf2;
+  border-radius: 9px;
+  padding: 11px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.cem-salon-option:hover {
+  border-color: #b8cbe6;
+  background: #fbfcff;
+}
+
+.cem-salon-option input {
+  width: 16px;
+  height: 16px;
+  min-height: auto;
+  accent-color: #f47700;
+}
+
+.cem-salon-option span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #40536b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cem-salon-option small {
+  color: #008b91;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cem-no-salons {
+  color: #8895a5;
+  font-size: 12px;
+}
+
+/* BOTONES DEL MODAL */
+
+.cem-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 23px;
+  padding-top: 17px;
+  border-top: 1px solid #e8edf3;
+}
+
+.cem-cancel-btn {
+  background: white;
+  color: #5e6d80;
+  border: 1px solid #dfe5ec;
+  border-radius: 10px;
+  padding: 10px 17px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cem-cancel-btn:hover {
+  background: #f5f7fa;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .cem-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .cem-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cem-header h1 {
+    font-size: 24px;
+  }
+
+  .cem-stats {
+    gap: 9px;
+  }
+
+  .cem-stat-card {
+    padding: 12px;
+    gap: 9px;
+    min-height: 85px;
+  }
+
+  .cem-stat-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cem-stat-card strong {
+    font-size: 22px;
+  }
+
+  .cem-stat-card span {
+    font-size: 10px;
+  }
+
+  .cem-list-section {
+    padding: 15px;
+  }
+
+  .cem-list-heading {
+    align-items: flex-start;
+  }
+
+  .cem-filters {
+    flex-direction: column;
+  }
+
+  .cem-filter-select select {
+    width: 100%;
+  }
+
+  .cem-form-grid,
+  .cem-salon-options {
+    grid-template-columns: 1fr;
+  }
+
+  .cem-modal {
+    padding: 18px;
+  }
+
+  .cem-form-footer {
+    flex-direction: column-reverse;
+  }
+
+  .cem-form-footer button {
+    width: 100%;
+  }
+}
