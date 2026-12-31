@@ -13,10 +13,12 @@ import {
 import { sesion, type Rol } from "./api";
 import { Clave, Escanear, Login } from "./pages/Cuenta";
 import { Asistencias, Panel } from "./pages/Panel";
-import { Personas, Salones } from "./pages/Personas";
+import { Personas } from "./pages/Personas";
 import Eventos from "./pages/Eventos";
 import Catequistas from "./pages/Catequistas";
 import Catecumenos from "./pages/Catecumenos";
+import Salones from "./pages/Salones";
+import DetalleSalon from "./pages/DetalleSalon";
 import "./styles/layout.css";
 
 const menu: { id: string; texto: string; icono: typeof Users; roles: Rol[] }[] =
@@ -125,7 +127,11 @@ export default function App() {
           />
         )}
         {actual === "salones" && (
-          <Salones abrir={(id) => ir("catecumenos", id)} />
+          <Salones abrir={(id) => ir("detalle-salon", id)} />
+        )}
+
+        {actual === "detalle-salon" && salon !== undefined && (
+          <DetalleSalon salonId={salon} volver={() => ir("salones")} />
         )}
         {actual === "escanear" && <Escanear />}
         {actual === "clave" && (
