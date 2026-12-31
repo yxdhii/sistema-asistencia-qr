@@ -12,13 +12,14 @@ import {
 } from "lucide-react";
 import { sesion, type Rol } from "./api";
 import { Clave, Escanear, Login } from "./pages/Cuenta";
-import { Asistencias, Panel } from "./pages/Panel";
 import { Personas } from "./pages/Personas";
 import Eventos from "./pages/Eventos";
 import Catequistas from "./pages/Catequistas";
 import Catecumenos from "./pages/Catecumenos";
 import Salones from "./pages/Salones";
 import DetalleSalon from "./pages/DetalleSalon";
+import { Panel } from "./pages/Panel";
+import Asistencias from "./pages/Asistencias";
 import "./styles/layout.css";
 
 const menu: { id: string; texto: string; icono: typeof Users; roles: Rol[] }[] =
